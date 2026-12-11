@@ -1,0 +1,51 @@
+name: Proposer une ressource
+description: Proposer un asset avec sa preuve de licence
+title: "[Asset] "
+labels: ["asset-proposal"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Nom exact du pack
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: URL exacte de la page du pack
+      placeholder: https://...
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: URL de la licence ou preuve écrite
+    validations:
+      required: true
+  - type: dropdown
+    id: commercial
+    attributes:
+      label: Usage commercial
+      options:
+        - Explicitement autorisé
+        - Interdit
+        - Non précisé
+    validations:
+      required: true
+  - type: dropdown
+    id: attribution
+    attributes:
+      label: Crédit requis
+      options:
+        - Oui
+        - Non
+        - Non précisé
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Extrait exact de la licence
+      description: Copiez le passage qui autorise ou encadre l'utilisation commerciale.
+    validations:
+      required: true
