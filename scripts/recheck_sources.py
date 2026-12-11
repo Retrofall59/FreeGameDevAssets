@@ -14,7 +14,7 @@ queue=json.loads(queue_path.read_text(encoding="utf-8")) if queue_path.exists() 
 seen=set(); current=dict(previous); alerts=[]; new_events=[]
 for item in catalog["entries"]:
     for kind in ("source_url","license_url"):
-        url=item.get(kind)
+        if item.get("polyhaven_type") and kind=="source_url":\n            continue  # La politique est commune ; ne pas crawler chaque page Poly Haven.\n        url=item.get(kind)
         if not url or url in seen: continue
         seen.add(url)
         try:
