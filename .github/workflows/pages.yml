@@ -16,7 +16,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Validate catalogue
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Importer les métadonnées Poly Haven (sans télécharger les assets)
+        run: python scripts/import_polyhaven.py
+      - name: Valider les flux JSON et CSV
         run: python -m json.tool catalog.json > /dev/null
       - uses: actions/upload-pages-artifact@v3
         with:
