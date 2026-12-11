@@ -13,12 +13,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - name: Check source pages
+      - name: Importer les métadonnées Poly Haven
+        run: python scripts/import_polyhaven.py
+      - name: Recontrôler les pages de ressources et de licences
         run: python scripts/recheck_sources.py
-      - name: Commit monitoring results
+      - name: Committer les changements et alertes
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/source-hashes.json data/review-queue.json
-          git diff --cached --quiet || git commit -m "Automated weekly source recheck"
+          git add catalog.json catalog.csv data/source-hashes.json data/review-queue.json
+          git diff --cached --quiet || git commit -m "Automated catalogue refresh and source recheck"
           git push
