@@ -4,7 +4,7 @@ Catalogue indépendant de ressources de développement de jeux vidéo dont les c
 
 ## Contenu
 
-- **37 fiches** dans `catalog.json`, avec un flux CSV dans `catalog.csv`.
+- **37 fiches sélectionnées manuellement** dans `catalog.json`, complétées automatiquement par l'import des métadonnées de Poly Haven (modèles, textures et HDRI) à chaque déploiement et lors de la revue hebdomadaire. Flux CSV généré en parallèle.
 - Site statique filtrable : recherche, catégorie, licence, moteur, format, usage commercial et attribution.
 - Fiches détaillées avec liens vers la page officielle et la licence.
 - Collections de départ : platformer 2D, top-down/pixel, jeu 3D.
@@ -28,7 +28,7 @@ URL prévue : https://retrofall59.github.io/FreeGameDevAssets/
 
 ## Vérification automatique
 
-Le workflow hebdomadaire `.github/workflows/recheck.yml` vérifie les pages de ressources et de licences, stocke des empreintes SHA-256 et ajoute les changements à `data/review-queue.json`. Il ne lit pas les archives téléchargées et n'interprète pas les clauses juridiques : toute alerte nécessite une revue humaine.
+Le workflow `.github/workflows/pages.yml` importe automatiquement les métadonnées de tous les modèles, textures et HDRI Poly Haven via son API officielle, sans télécharger les fichiers d'assets. Le workflow hebdomadaire `.github/workflows/recheck.yml` actualise le catalogue, vérifie les pages de ressources et de licences, stocke des empreintes SHA-256 et ajoute les changements à `data/review-queue.json`. Il ne lit pas les archives téléchargées et n'interprète pas les clauses juridiques : toute alerte nécessite une revue humaine.
 
 ## Contribution
 
