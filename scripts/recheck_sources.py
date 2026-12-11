@@ -36,4 +36,8 @@ for alert in alerts:
 hash_path.parent.mkdir(exist_ok=True)
 hash_path.write_text(json.dumps(current,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 queue_path.write_text(json.dumps(queue,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+history_path=ROOT/"data/review-history.jsonl"
+with history_path.open("a",encoding="utf-8") as history:
+    for event in new_events:
+        history.write(json.dumps(event,ensure_ascii=False)+"\n")
 print(f"{len(seen)} pages checked; {len(alerts)} new observations; {len(queue)} queued reviews")
