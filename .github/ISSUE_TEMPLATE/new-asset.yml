@@ -1,7 +1,6 @@
 name: Proposer une ressource
 description: Proposer un asset avec sa preuve de licence
 title: "[Asset] "
-labels: ["asset-proposal"]
 body:
   - type: input
     id: name
