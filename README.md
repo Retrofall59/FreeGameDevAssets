@@ -4,7 +4,7 @@ Catalogue indépendant de ressources de développement de jeux vidéo dont les c
 
 ## Contenu
 
-- **37 fiches sélectionnées manuellement** dans `catalog.json`, complétées automatiquement par l'import des métadonnées de Poly Haven (modèles, textures et HDRI) à chaque déploiement et lors de la revue hebdomadaire. Flux CSV généré en parallèle.
+- **45 fiches sélectionnées manuellement** dans `catalog.json`, complétées automatiquement par l'import des métadonnées de Poly Haven (modèles, textures et HDRI) à chaque déploiement et lors de la revue hebdomadaire. Flux CSV généré en parallèle.
 - Site statique filtrable : recherche, catégorie, licence, moteur, format, usage commercial et attribution.
 - Fiches détaillées avec liens vers la page officielle et la licence.
 - Collections de départ : platformer 2D, top-down/pixel, jeu 3D.
