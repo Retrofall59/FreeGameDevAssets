@@ -724,6 +724,26 @@
       "status": "active",
       "review_status": "item-page-cc0",
       "source_last_seen": "2026-12-12"
+    },
+    {
+      "id": "quaternius-ultimate-modular-ruins",
+      "name": "Quaternius — Ultimate Modular Ruins Pack",
+      "category": "3D",
+      "subcategory": "Ruins, dungeon & props",
+      "license": "CC0-1.0",
+      "license_short": "CC0",
+      "commercial": true,
+      "credit_required": false,
+      "formats": "FBX, OBJ, Blend",
+      "engines": "Godot, Unity, Unreal, Any",
+      "summary": "Ensemble modulaire de ruines et de donjons, accompagné d'un personnage animé et d'accessoires (90 modèles annoncés).",
+      "source_url": "https://quaternius.com/packs/ultimatemodularruins.html",
+      "license_url": "https://quaternius.com/license",
+      "evidence": "La fiche exacte indique CC0 et autorise explicitement l'utilisation dans des projets personnels et commerciaux.",
+      "verified": "2026-12-12",
+      "status": "active",
+      "review_status": "item-page-cc0",
+      "source_last_seen": "2026-12-12"
     }
   ],
   "polyhaven_api_credit": "Powered by Poly Haven — https://polyhaven.com/our-api"
