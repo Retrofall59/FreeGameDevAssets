@@ -1,20 +1,39 @@
 # Free Game Dev Assets
 
-Catalogue indépendant de ressources de développement de jeux dont les conditions commerciales sont documentées.
+Catalogue indépendant de ressources de développement de jeux vidéo dont les conditions d'utilisation commerciale sont documentées.
 
-- Site statique : GitHub Pages.
-- Catalogue structuré : [catalog.json](catalog.json).
-- Aucune ressource tierce n'est téléchargée, hébergée ou redistribuée par ce dépôt.
-- Les fiches Kenney s'appuient sur les pages exactes des packs et la politique CC0 officielle : https://kenney.nl/support
-- Les fiches Quaternius affichent CC0 sur les pages individuelles ; FAQ/licence : https://quaternius.com/faq.html et https://quaternius.com/license
-- Le statut de licence est une synthèse pratique, pas un avis juridique. Conserver la licence incluse dans l'archive téléchargée.
+## Contenu
 
-## Publication
+- **37 fiches** dans `catalog.json`, avec un flux CSV dans `catalog.csv`.
+- Site statique filtrable : recherche, catégorie, licence, moteur, format, usage commercial et attribution.
+- Fiches détaillées avec liens vers la page officielle et la licence.
+- Collections de départ : platformer 2D, top-down/pixel, jeu 3D.
+- Export JSON/CSV et génération d'un fichier `CREDITS.md`.
+- Formulaire GitHub pour proposer de nouvelles ressources.
+- Surveillance hebdomadaire des pages sources : les changements et erreurs d'accès sont envoyés dans une file de revue. Aucun changement de page ne valide ou invalide automatiquement une licence.
 
-Le workflow GitHub Actions publie automatiquement le site sur GitHub Pages à chaque push sur main. Activer Pages avec la source **GitHub Actions** dans Settings > Pages.
+## Licence et prudence
+
+Les packs Quaternius référencés affichent CC0 sur leurs pages individuelles et indiquent explicitement l'usage personnel et commercial. Les packs Kenney référencés affichent CC0 ; la politique officielle Kenney confirme l'usage commercial et l'absence d'obligation d'attribution : https://kenney.nl/support.
+
+Toujours conserver une copie du fichier de licence livré avec l'archive téléchargée et vérifier la page exacte avant publication. « Gratuit » n'est pas une licence. Les résumés du catalogue ne sont pas un avis juridique.
+
+Aucun asset tiers n'est hébergé, mirrorré ou redistribué dans ce dépôt. Les téléchargements se font chez les éditeurs.
+
+## Publication GitHub Pages
+
+Le workflow `.github/workflows/pages.yml` publie le site sur GitHub Pages à chaque push sur `main`. Dans **Settings → Pages**, sélectionner **GitHub Actions** comme source de déploiement si ce n'est pas déjà fait.
+
+URL prévue : https://retrofall59.github.io/FreeGameDevAssets/
+
+## Vérification automatique
+
+Le workflow hebdomadaire `.github/workflows/recheck.yml` vérifie les pages de ressources et de licences, stocke des empreintes SHA-256 et ajoute les changements à `data/review-queue.json`. Il ne lit pas les archives téléchargées et n'interprète pas les clauses juridiques : toute alerte nécessite une revue humaine.
 
 ## Contribution
 
-Toute proposition doit fournir la page exacte du pack et le texte de licence. Une simple mention « gratuit » ne suffit pas.
+Ouvrir une issue avec le formulaire « Proposer une ressource ». Une proposition doit fournir la page exacte du pack et une preuve écrite de la licence. Une simple mention « gratuit » ne suffit pas.
 
-Licence du code et des métadonnées originales : CC0-1.0. Les droits sur les ressources référencées restent ceux de leurs auteurs.
+## Licence du dépôt
+
+Le code et les métadonnées originales du catalogue sont dédiés au domaine public sous CC0-1.0. Les ressources tierces restent soumises aux licences de leurs auteurs.
