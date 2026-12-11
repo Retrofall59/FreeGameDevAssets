@@ -11,7 +11,7 @@ hash_path=ROOT/"data/source-hashes.json"
 queue_path=ROOT/"data/review-queue.json"
 previous=json.loads(hash_path.read_text(encoding="utf-8")) if hash_path.exists() else {}
 queue=json.loads(queue_path.read_text(encoding="utf-8")) if queue_path.exists() else []
-seen=set(); current=dict(previous); alerts=[]
+seen=set(); current=dict(previous); alerts=[]; new_events=[]
 for item in catalog["entries"]:
     for kind in ("source_url","license_url"):
         url=item.get(kind)
@@ -32,7 +32,7 @@ for item in catalog["entries"]:
 for alert in alerts:
     key=(alert["url"],alert["reason"])
     if not any((x.get("url"),x.get("reason"))==key and x.get("review_required") for x in queue):
-        queue.append(alert)
+        queue.append(alert); new_events.append(alert)
 hash_path.parent.mkdir(exist_ok=True)
 hash_path.write_text(json.dumps(current,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 queue_path.write_text(json.dumps(queue,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
